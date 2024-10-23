@@ -1,4 +1,5 @@
-# adv.menu.on()
+# ADVメニュー
+## adv.menu.on()
 ADVメニューをオンにします
 
 ```
@@ -9,7 +10,7 @@ wait.frame(60)
 adv.menu.on()
 ```
 
-# adv.menu.off()
+## adv.menu.off()
 ADVメニューをオフにします
 
 ```
