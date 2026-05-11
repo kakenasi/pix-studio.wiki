@@ -112,3 +112,14 @@ UI レイアウト・ボタン構成・多言語テキストは XML ファイル
 ## キャラクター
 
 - [ボイス](setting.voice) — キャラクターボイス一覧 (voice.xml)
+
+# 素材フォーマット
+
+UI 素材として読み込める画像・音声・動画・アニメーション形式の解説です。
+
+- [概要](formats-overview) — 形式一覧と推奨フォーマット
+- [画像](formats-image) — PNG / JPG / BMP / TGA / DDS / GIF
+- [動画](formats-movie) — OGV (Ogg Theora) / MPG
+- [音声](formats-audio) — OGG Vorbis / OPUS / WAV
+- [Spine アニメーション](formats-spine) — `.atlas` + `.json`/`.skel` + `.png`
+- [SpriteStudio アニメーション](formats-spritestudio) — `.ssa` / `.ssax` / `.sss` / `.sssx` / `.ssf`

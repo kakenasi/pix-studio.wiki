@@ -93,3 +93,12 @@
 
 **キャラ**
 - [ボイス](setting.voice)
+
+# 素材
+
+- [概要](formats-overview)
+- [画像](formats-image)
+- [動画](formats-movie)
+- [音声](formats-audio)
+- [Spine](formats-spine)
+- [SpriteStudio](formats-spritestudio)
