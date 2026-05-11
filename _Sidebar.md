@@ -2,15 +2,18 @@
 
 **基本**
 - [基本仕様](reference-syntax)
-- [変数・配列・演算子](reference-variable)
+- [変数・演算子](reference-variable)
 - [制御構文](reference-flow)
 - [グローバルフラグ](reference-globalflag)
 - [テキストタグ](reference-texttag)
+- [テキスト置換](reference-replace)
 - [システム](reference-system)
 
 **テキスト**
 - [ウィンドウ](reference-window)
 - [顔ウィンドウ](reference-face)
+- [背景・CG](reference-bg-cg)
+- [キャラクター](reference-character)
 
 **レイヤー**
 - [レイヤー](reference-layer)
@@ -35,12 +38,27 @@
 - [選択肢](reference-select)
 - [ウェイト](reference-wait)
 
-**特殊**
+**ゲームUI**
 - [カード](reference-card)
+- [カレンダー](reference-calendar)
+- [日付](reference-date)
+- [マネー](reference-money)
+- [ショップ/アイテム](reference-shop-item)
+- [ライフバー](reference-lifebar)
+- [メダル](reference-medal)
+- [スケジュール](reference-schedule)
+- [ミッション](reference-mission)
+- [バイブ/DVS](reference-vibe)
+- [男気メーター](reference-otokogi)
+- [SSG](reference-ssg)
+
+**カスタム**
 - [スマートフォン](reference-smartphone)
 - [エクストラ](reference-extra)
 - [DLC](reference-dlc)
 - [ネットワーク](reference-network)
+- [カーソル](reference-cursor)
+- [その他](reference-misc)
 
 **旧コマンド**
 - [レガシー](reference-legacy)

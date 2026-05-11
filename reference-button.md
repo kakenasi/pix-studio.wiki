@@ -1,10 +1,12 @@
 # ボタン
 
-画像ボタンやスライダーの作成・表示・選択を行います。
+画像ボタン・テキストボタン・スライダー・選択肢ボタンの作成と表示・選択を行います。
 
-ボタンを `button.image` などで登録した後、`button.get()` で選択を待ち、結果(押されたボタン番号)が `ChoiceName` 変数に格納されます。
+ボタンを登録した後、`button.get()` / `select.wait()` / `getbutton(var)` などで選択を待ち、押されたボタン ID が変数に格納されます。
 
-## button.image(id, x, y, base, over)
+## 新形式
+
+### button.image(id, x, y, base, over)
 
 画像ボタンを登録します。
 
@@ -18,107 +20,186 @@
 
 ```
 button.image(0, 100, 200, "btn\\start.png", "btn\\start_over.png")
-button.image(1, 100, 300, "btn\\option.png", "btn\\option_over.png")
 ```
 
-## button.get()
+### button.get()
 
-ボタン押下を待ちます。押されたボタンの ID が `ChoiceName` 変数に格納されます。
+ボタン押下を待ちます。押された ID は `ChoiceName` 変数に格納されます。
 
-```
-button.image(0, 100, 200, "btn\\a.png", "btn\\a_over.png")
-button.image(1, 100, 300, "btn\\b.png", "btn\\b_over.png")
-button.get()
-if ChoiceName = 0 then goto choice_a
-if ChoiceName = 1 then goto choice_b
-```
+### button.off(id) — id を無効化
+### button.fixed(id, flag) — id を固定表示
+### button.active(id, flag) / button.area(id, flag) — id を有効/無効切替
+### button.mark(id, x, y, file) — マーク画像追加
+### button.clip(x, y, w, h) — 矩形クリップ
+### button.slider.vertical(...) — 縦スライダー
+### button.close() — ボタンを閉じて解放
 
-## button.off(id)
+詳細は前バージョンの記述を参照してください。
 
-指定 ID のボタンを無効化(押せなくする)します。
+## 旧形式 (グラフィカル選択肢)
+
+### setbutton(no, x, y, file1, file2) / addbutton(no, x, y, file1, file2)
+
+`button.image` の旧名。`setbutton` と `addbutton` は同じ実装で、グラフィックボタンを追加します。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| id | 数値 | ボタン ID |
+| no | 数値 | ボタン番号 |
+| x | 数値 | X 座標 |
+| y | 数値 | Y 座標 |
+| file1 | 文字列 | 通常時画像 |
+| file2 | 文字列(省略可) | オーバー時画像 |
 
 ```
-button.off(2)
+addbutton(0, 100, 200, "btn\\a.png", "btn\\a_over.png")
+addbutton(1, 100, 300, "btn\\b.png", "btn\\b_over.png")
 ```
 
-## button.fixed(id, flag)
+### adddisablebutton(no, x, y, file1, file2)
 
-ボタンを固定状態(常に押下状態の見た目)にします。
+無効状態のグラフィックボタンを追加します。
+
+### setbuttonposition(no, x, y)
+
+既存ボタンの位置を変更します。
+
+```
+setbuttonposition(0, 150, 250)
+```
+
+### getbuttonposition(no, varX, varY)
+
+ボタンの現在位置を 2 つの変数に格納します。
+
+```
+getbuttonposition(0, x, y)
+```
+
+### getbutton(var) / getselect(var)
+
+選択を開始し、ボタン押下を待機。結果を変数に格納します。
+
+```
+getbutton(choice)
+if choice = 0 then goto opt_a
+```
+
+### getbuttonrealtime(var)
+
+待機せずに即座に現在のボタン選択状態を取得します。
+
+### select(var, text1, text2, ...)
+
+テキスト選択肢を即座に追加して選択待ちに入ります。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| id | 数値 | ボタン ID |
-| flag | 数値 | 0=通常, 1=固定 |
+| var | 識別子 | 結果格納変数 |
+| text1, text2, ... | 文字列 | 選択肢テキスト (可変個) |
 
 ```
-button.fixed(0, 1)
+select(choice, "はい", "いいえ", "わからない")
+if choice = 0 then goto yes
 ```
 
-## button.active(id, flag) / button.area(id, flag)
+### buttonselect(var)
 
-ボタンを有効化/無効化します。`button.area` は同じ処理の別名です。
+選択待機モードに入ります (ボタン登録は事前に行っておく)。
+
+```
+addbutton(0, 100, 200, "btn1.png", "btn1_over.png")
+addbutton(1, 100, 300, "btn2.png", "btn2_over.png")
+buttonselect(choice)
+```
+
+### getbuttonselect(var)
+
+待機せずに即座に現在の選択 ID を取得します。
+
+### clearbutton()
+
+すべてのボタン情報をクリアします。
+
+```
+clearbutton()
+```
+
+## テキスト選択肢追加
+
+### addtextselect(no, text1, text2)
+
+テキスト型の選択肢を 1 つ追加します (位置は自動)。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| id | 数値 | ボタン ID |
-| flag | 数値 | 0=無効, 1=有効 |
+| no | 数値 | ボタン番号 |
+| text1 | 文字列 | 表示テキスト |
+| text2 | 文字列(省略可) | ホバー時テキスト |
 
 ```
-button.active(0, 1)
+addtextselect(0, "はい", "はい")
+addtextselect(1, "いいえ", "いいえ")
 ```
 
-## button.mark(id, x, y, file)
+## ボタン装飾 (説明・タイトル・マーク)
 
-ボタンに装飾マーク画像を設定します。
+### addbuttondesc(no, x, y, desc)
+
+ボタンに説明テキストを設定します。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| id | 数値 | ボタン ID |
-| x | 数値 | マーク画像 X 座標 |
-| y | 数値 | マーク画像 Y 座標 |
-| file | 文字列 | マーク画像ファイル |
+| no | 数値 | ボタン番号 |
+| x | 数値 | X 座標 |
+| y | 数値 | Y 座標 |
+| desc | 文字列 | 説明テキスト |
+
+### addbuttondesctitle(no, x, y, title)
+
+ボタンの説明タイトルを設定。
+
+### addbuttondescbg(no, x, y, file)
+
+ボタンの説明背景画像を設定。
+
+### addbuttontitle(no, x, y, title)
+
+ボタンのタイトル文字列を設定。
+
+### addbuttonmark(no, x, y, file)
+
+ボタンにマーク画像を設定。
 
 ```
-button.mark(0, 10, 10, "btn\\new.png")
+addbutton(0, 100, 200, "btn.png", "btn_over.png")
+addbuttondesc(0, 200, 200, "クリックでスタート")
+addbuttontitle(0, 100, 150, "Start")
 ```
 
-## button.clip(x, y, w, h)
+## アイコンセレクト
 
-ボタンの当たり判定領域を矩形で制限します。
+### select_icon_init()
+
+アイコンセレクトを初期化 (全アイコンを解放) します。
+
+### select_icon_add(id, file, text)
+
+アイコンを追加します。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| x | 数値 | クリップ X |
-| y | 数値 | クリップ Y |
-| w | 数値 | 幅 |
-| h | 数値 | 高さ |
-
-## button.slider.vertical(bx, by, bfile, sx, sy, sfile, sofile)
-
-縦スライダー UI を生成します。
-
-| 引数 | 型 | 説明 |
-|---|---|---|
-| bx | 数値 | ベース X |
-| by | 数値 | ベース Y |
-| bfile | 文字列 | ベース画像 |
-| sx | 数値 | バー初期 X |
-| sy | 数値 | バー初期 Y |
-| sfile | 文字列 | バー画像 |
-| sofile | 文字列 | バーオーバー画像 |
+| id | 数値 | アイコン ID |
+| file | 文字列 | アイコン画像 |
+| text | 文字列 | テキスト |
 
 ```
-button.slider.vertical(100, 50, "slider\\base.png", 105, 60, "slider\\bar.png", "slider\\bar_over.png")
+select_icon_init()
+select_icon_add(0, "icon\\a.png", "アイテムA")
+select_icon_add(1, "icon\\b.png", "アイテムB")
 ```
 
-## button.close()
+## スライダー
 
-登録済みのボタンを閉じて解放します。
+### button.slider.vertical(bx, by, bfile, sx, sy, sfile, sofile)
 
-```
-button.close()
-```
+縦スライダー UI を生成します。詳細は前述の記述を参照。

@@ -1,17 +1,12 @@
 # エクストラ
 
-ギャラリー(CG モード)、シーンリプレイ(回想モード)、エキストラメニューに関する命令群です。
+ギャラリー(CG モード)、シーンリプレイ(回想モード)、エキストラメニューに関する命令群です。新形式と旧形式 (連続文字列で登録するスタイル) があります。
 
-## ギャラリー
+## 新形式ギャラリー
 
 ### gallery.data.add(thumb, file1, file2, ...)
 
-ギャラリーに CG データを 1 エントリ追加します。最初の引数がサムネイル、以降が表示画像群です。
-
-| 引数 | 型 | 説明 |
-|---|---|---|
-| thumb | 文字列 | サムネイル画像 |
-| file1, file2, ... | 文字列 | 表示画像群 |
+CG データを 1 エントリ追加します。最初の引数がサムネイル、以降が表示画像群。
 
 ```
 gallery.data.add("thumb\\cg001.png", "cg\\001.png", "cg\\001_b.png")
@@ -19,59 +14,133 @@ gallery.data.add("thumb\\cg001.png", "cg\\001.png", "cg\\001_b.png")
 
 ### gallery.data.part.add(thumb, file, x, y, ...)
 
-パーツ単位で CG データを追加します。`(file, x, y)` の組を繰り返します。
+パーツ単位で CG データを追加します (3 つ組を繰り返し)。
+
+### gallery.data.reset() / gallery.open() / gallery.close()
+
+ギャラリーデータをリセット、画面を開閉します。
+
+## 旧形式ギャラリー
+
+### galleryopen() / galleryclose()
+
+旧形式のギャラリー画面開閉。`gallery.open()` `gallery.close()` と同じ動作。
+
+```
+galleryopen()
+galleryclose()
+```
+
+### gallerysystem()
+
+最古のギャラリーシステムを開きます (`CGallerySystem` を生成)。
+
+### resetgallerydata()
+
+ギャラリーデータをリセットしてポジションを 0 に戻します。
+
+### addgallerydata(file1, file2, ...)
+
+現在のギャラリー位置に画像を追加し、ポジションを進めます。
+
+```
+addgallerydata("cg\\001.png", "cg\\001_b.png", "cg\\001_c.png")
+```
+
+### setgallerydataall(file1, file2, ...)
+
+連続文字列を 0 から順にギャラリー登録します。
+
+### setgallerydata(no, file1, file2, ...)
+
+指定インデックスから順に登録 (既存データはクリア)。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| thumb | 文字列 | サムネイル画像 |
-| file, x, y | 文字列, 数値, 数値 | パーツファイルと位置(3つ組を繰り返し) |
+| no | 数値 | 開始インデックス |
+| file1, file2, ... | 文字列 | 画像ファイル群 |
 
-### gallery.data.reset()
-
-ギャラリーデータをリセットします。
-
-### gallery.open()
-
-ギャラリー画面を開きます。
-
-### gallery.close()
-
-ギャラリー画面を閉じます。
-
-## シーンリプレイ
+## 新形式シーンリプレイ
 
 ### scenereplay.data.add(name, thumb)
 
-シーンリプレイにシーンを追加します。
+シーンを追加します。
 
-| 引数 | 型 | 説明 |
-|---|---|---|
-| name | 文字列 | シーン名(再生時にラベルとして利用) |
-| thumb | 文字列 | サムネイル画像 |
+### scenereplay.data.reset() / scenereplay.open(label) / scenereplay.close()
+
+リセット、開く、閉じる。
 
 ```
 scenereplay.data.add("scene01", "thumb\\scene01.png")
-```
-
-### scenereplay.data.reset()
-
-シーンリプレイデータをリセットします。
-
-### scenereplay.open(label)
-
-ラベル位置を起点にシーンリプレイを開始します。
-
-| 引数 | 型 | 説明 |
-|---|---|---|
-| label | 識別子 | ラベル名 |
-
-```
 scenereplay.open(scene01_start)
 ```
 
-### scenereplay.close()
+## 旧形式シーンリプレイ
 
-シーンリプレイを閉じます。
+### sceneopen(label) / sceneclose()
+
+旧形式のシーンリプレイ開閉。
+
+### resetscenedata() / addscenedata(name, thumb)
+
+リセット / 追加。
+
+```
+resetscenedata()
+addscenedata("scene01", "thumb\\scene01.png")
+addscenedata("scene02", "thumb\\scene02.png")
+```
+
+### setscenereplaydataall((name, thumb), (name, thumb), ...)
+
+連続ペアでシーンデータを一括登録。
+
+```
+setscenereplaydataall("scene01", "thumb\\01.png", "scene02", "thumb\\02.png")
+```
+
+## シーン管理
+
+### scene(name)
+
+現在のシーン名を設定し、グローバルフラグに保存します。
+
+| 引数 | 型 | 説明 |
+|---|---|---|
+| name | 文字列 | シーン名 |
+
+```
+scene("ch01_morning")
+```
+
+### scenetitle(text)
+
+セーブタイトルを設定します。空文字でない場合はインフォメーション表示 + オートセーブを実行します。
+
+| 引数 | 型 | 説明 |
+|---|---|---|
+| text | 文字列 | シーンタイトル |
+
+```
+scenetitle("第1章 出会い")
+```
+
+### sceneend()
+
+シーンリプレイ中なら抜け、それ以外はセーブタイトルをクリアします。
+
+```
+sceneend()
+```
+
+### getscenereplay(var)
+
+シーンリプレイモード中なら `var=1`、それ以外は `var=0` を格納します。
+
+```
+getscenereplay(is_replay)
+if is_replay = 1 then goto replay_mode
+```
 
 ### scene.skip.stop()
 
@@ -79,18 +148,14 @@ scenereplay.open(scene01_start)
 
 ## エキストラ画面
 
-### extra.open()
+### extra.open() / extra.close()
 
-エキストラメニュー (`extra`) を開きます。
+エキストラメニュー画面の開閉。
 
 ```
 extra.open()
 ```
 
-### extra.close()
-
-エキストラを閉じます (現状はプレースホルダ)。
-
 ### extra.gallery.category / extra.gallery.add / extra.scene.category / extra.scene.add
 
-エキストラメニュー内のギャラリー・シーン情報を管理する命令群。現状の実装はプレースホルダで具体的な処理は行いません。
+エキストラ画面内のギャラリー・シーン情報管理 (現状はプレースホルダ)。

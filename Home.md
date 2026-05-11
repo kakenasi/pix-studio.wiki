@@ -8,15 +8,18 @@ pix-studio の ADV スクリプトリファレンスです。シナリオ作成�
 
 - [基本仕様](reference-syntax) — 命令の書き方、コメント、マルチステートメント、文字列、フレーム単位
 - [変数・配列・演算子](reference-variable) — 変数、配列、`+`/`-`/`*`/`/`、`MOD`、`AND`/`OR`/`NOT` 等
-- [制御構文](reference-flow) — `LABEL`/`GOTO`/`GOSUB`/`RETURN`/`IF`/`FOR`/`NEXT`/`MACRO`/`RAND`
+- [制御構文](reference-flow) — `label`/`goto`/`gosub`/`return`/`if`/`for`/`next`/`macro`/`rand`
 - [グローバルフラグ](reference-globalflag) — `GLOBAL(N)` 永続変数
 - [テキストタグ](reference-texttag) — `<font>` `<wait>` `<ruby>` `<gaiji>` `<br>` `<se>` `<bgm>` `<shake>` 等
-- [システム](reference-system) — ADV メニュー、ダイアログ、ブックマーク、ランダム、タイトル、終了、`exec`
+- [テキスト置き換え](reference-replace) — `replace_set` / `replace_clear`
+- [システム](reference-system) — ADV メニュー、ダイアログ、ブックマーク、ランダム、タイトル、終了、システムダイアログ起動
 
 ## テキスト・ウィンドウ
 
 - [ウィンドウ](reference-window) — テキストウィンドウの開閉・パーツ切替
 - [顔ウィンドウ](reference-face) — フェイス画像の表示
+- [背景・CG](reference-bg-cg) — `bg` / `cg` 専用ロード命令
+- [キャラクター](reference-character) — `chara` 立ち絵管理
 
 ## レイヤー
 
@@ -33,29 +36,45 @@ pix-studio の ADV スクリプトリファレンスです。シナリオ作成�
 
 ## 演出
 
-- [スクリーン](reference-screen) — ホワイトイン/アウト、ブラックイン/アウト
-- [エフェクト](reference-effect) — パーティクル、雨、スーパートランジション
+- [スクリーン](reference-screen) — ホワイトイン/アウト、ブラックイン/アウト、フラッシュ、振動、スクリーンフィルタ、ムーブ・ズームパス
+- [エフェクト](reference-effect) — パーティクル、雨、トランジション、エフェクトレイヤー
 - [スタッフロール](reference-staffroll) — エンドロール
-- [カメラ](reference-camera) — カメラ位置、揺らし
-- [ダイアログ](reference-dialog) — `<quicksave>` `<save>` `<load>` 等のシステムダイアログ
+- [カメラ](reference-camera) — カメラ位置、揺らし、ムーブ・ズーム・アングルパス
+- [ダイアログ](reference-dialog) — `<quicksave>` `<save>` `<load>` 等のシステムダイアログ XML タグ
 
 ## 選択肢・ボタン・待機
 
-- [ボタン](reference-button) — 画像ボタン、スライダー
+- [ボタン](reference-button) — 画像ボタン、テキスト選択肢、スライダー、アイコンセレクト、ボタン装飾
 - [選択肢](reference-select) — テキスト選択肢
-- [ウェイト](reference-wait) — フレーム/キー/BGM/ボイス/レイヤー待ち
+- [ウェイト](reference-wait) — フレーム/キー/BGM/ボイス/レイヤー待ち、ミリ秒指定
 
-## 特殊機能
+## ゲームシステム UI
 
 - [カード](reference-card) — カードゲームシステム
+- [カレンダー](reference-calendar) — カレンダー表示
+- [日付](reference-date) — 日付管理
+- [マネー](reference-money) — 所持金 / 借金
+- [ショップ / アイテム](reference-shop-item) — 売買モード、アイテム管理
+- [ライフバー](reference-lifebar) — HP ゲージ
+- [メダル](reference-medal) — 実績メダル
+- [スケジュール](reference-schedule) — スケジュール選択
+- [ミッション](reference-mission) — ミッション選択肢
+- [バイブ / DVS](reference-vibe) — バイブボタン
+- [男気メーター](reference-otokogi) — 男気レベル
+- [SSG (新スタジア)](reference-ssg) — アイテム取得演出
+
+## カスタム機能
+
 - [スマートフォン](reference-smartphone) — チャット風 UI
 - [エクストラ](reference-extra) — ギャラリー、シーンリプレイ、エキストラ
 - [DLC](reference-dlc) — ヌードモード、ウォーターガン
 - [ネットワーク](reference-network) — オンラインニュース
+- [マウスカーソル](reference-cursor) — カーソル差し替え、クリッカブルマップ
+- [その他](reference-misc) — NText、Thread、Debug、旧 Movie
 
 ## 旧コマンド
 
-- [旧コマンド (レガシー)](reference-legacy) — `com_old.cpp` の互換用シンボル。新規シナリオでは非推奨
+- [旧コマンド (レガシー)](reference-legacy) — `com_old.cpp` の互換用シンボル一覧
 
 ## 補足
 

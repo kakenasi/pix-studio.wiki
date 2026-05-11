@@ -2,82 +2,127 @@
 
 各種待機命令です。
 
-## wait.frame(frames)
+## 新形式
 
-指定フレーム数(1 フレーム = 1/60 秒)待機します。
+### wait.frame(frames)
 
-| 引数 | 型 | 説明 |
-|---|---|---|
-| frames | 数値 | 待機フレーム数 |
+指定フレーム数 (1F = 1/60秒) 待機します。
 
 ```
-// 1 秒待つ
 wait.frame(60)
 ```
 
-## wait.key()
+### wait.key()
 
-OK/CANCEL キー(またはマウスクリック)を待ちます。
+OK/CANCEL キー (またはクリック) を待ちます。
 
 ```
 wait.key()
 ```
 
-## wait.key.frame(frames) / wait.frame.key(frames)
+### wait.key.frame(frames) / wait.frame.key(frames)
 
-指定フレーム数待機しますが、キャンセル/Next 押下でスキップ可能です。`wait.frame.key` は同じ動作の別名です。
-
-| 引数 | 型 | 説明 |
-|---|---|---|
-| frames | 数値 | 待機フレーム数 |
+指定フレーム数待機 (キャンセル可)。
 
 ```
-// 3 秒待つ(クリックでスキップ可)
 wait.key.frame(180)
 ```
 
-## wait.bgm()
+### wait.bgm()
 
-BGM の再生が終わるまで待機します。
+BGM の再生終了まで待機。
 
-```
-bgm.play.once("ending.ogg")
-wait.bgm()
-```
+### wait.voice(channel)
 
-## wait.voice(channel)
-
-指定チャネルのボイス再生が終わるまで待機します。
-
-| 引数 | 型 | 説明 |
-|---|---|---|
-| channel | 数値 | チャネル番号 |
+指定チャネルのボイス再生終了まで待機。
 
 ```
-voice.play(0, "voice\\long.ogg")
 wait.voice(0)
 ```
 
-## wait.layer(layer)
+### wait.layer(layer)
 
-指定レイヤーの処理(移動・フェード等)が終わるまで待機します。`-1` で全レイヤー対象。
+指定レイヤーの処理完了まで待機。`-1` で全レイヤー対象。
+
+```
+wait.layer(0)
+wait.layer(-1)
+```
+
+### wait.staffroll()
+
+スタッフロール終了まで待機。
+
+## 旧形式
+
+### wait(frames)
+
+旧形式のウェイト命令。フレーム数指定。
+
+```
+wait 60
+```
+
+### waitms(ms)
+
+ミリ秒指定のウェイト。内部で `ms/15` フレームに換算されます。
 
 | 引数 | 型 | 説明 |
 |---|---|---|
-| layer | 数値 | レイヤー番号 (-1 で全レイヤー) |
+| ms | 数値 | ミリ秒 |
 
 ```
-layer.move(0, 320, 240, 60)
-wait.layer(0)
+waitms(900)  // 約 60F
 ```
 
-## wait.staffroll()
+### kwait(frames)
 
-スタッフロールが終了するまで待機します。
+キャンセル可能なフレーム待機。
 
 ```
-staffroll.open()
-// ... 各種追加コマンド ...
-staffroll.close()
-wait.staffroll()
+kwait(180)
+```
+
+### kwait2(frames)
+
+`kwait` と同様だが、`IsPushCancel` と `IsNextButton` 両方でキャンセル可能。
+
+```
+kwait2(180)
+```
+
+### kwaitms(ms)
+
+ミリ秒指定のキャンセル可能ウェイト。
+
+```
+kwaitms(3000)
+```
+
+### waitbgm() / bgmwait()
+
+BGM 再生終了まで待機 (キャンセル可、最高速スキップで即抜け)。
+
+```
+waitbgm()
+```
+
+### keywait()
+
+OK/CANCEL キー押下まで待機。
+
+```
+keywait()
+```
+
+### waitlayerdone(layer)
+
+指定レイヤーの処理完了まで待機。`-1` で全レイヤー。
+
+| 引数 | 型 | 説明 |
+|---|---|---|
+| layer | 数値 | レイヤー番号 (-1 で全) |
+
+```
+waitlayerdone(-1)
 ```
