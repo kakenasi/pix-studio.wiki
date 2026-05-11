@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+# スクリプト
+
 **基本**
 - [基本仕様](reference-syntax)
 - [変数・演算子](reference-variable)
@@ -62,3 +64,32 @@
 
 **旧コマンド**
 - [レガシー](reference-legacy)
+
+# XML 設定
+
+- [概要 (pix.xml)](xml-overview)
+
+**UI**
+- [メッセージウィンドウ](xml-messagewindow)
+- [メニュー](xml-menu)
+- [バックログ](xml-backlog)
+- [ダイアログ](xml-dialog)
+- [システムコンフィグ](xml-config)
+- [ノーマルコンフィグ](xml-normalconfig)
+- [ImGui スタイル](xml-imgui-style)
+- [セーブロード](xml-saveload)
+
+**モード画面**
+- [BGM モード](xml-bgmmode)
+- [エキストラ](xml-extra)
+- [ギャラリー](xml-gallery)
+- [シーンリプレイ](xml-scene)
+- [メダル](xml-medal)
+
+**個別 UI**
+- [男気メーター](xml-otokogi)
+- [DVS](xml-dvs)
+- [データセレクタ](xml-gamedataselector)
+
+**キャラ**
+- [ボイス](setting.voice)

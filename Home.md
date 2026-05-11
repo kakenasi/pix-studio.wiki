@@ -1,8 +1,10 @@
 # pix-studio wiki
 
-pix-studio の ADV スクリプトリファレンスです。シナリオ作成時のコマンド一覧として利用してください。
+pix-studio の ADV スクリプトリファレンスおよび XML 設定仕様です。シナリオ作成・ゲーム設定時のリファレンスとして利用してください。
 
-このリファレンスは現行ソース実装(`vs2017/src/script/`)を基準に作成し、旧公式ドキュメント (wirehead.jp) の説明やサンプルを統合しています。
+このリファレンスは現行ソース実装(`vs2017/src/script/` / `vs2017/src/config/` / `vs2017/src/system/`)を基準に作成し、旧公式ドキュメント (wirehead.jp) の説明やサンプルを統合しています。
+
+# スクリプトリファレンス
 
 ## 基本
 
@@ -36,11 +38,11 @@ pix-studio の ADV スクリプトリファレンスです。シナリオ作成�
 
 ## 演出
 
-- [スクリーン](reference-screen) — ホワイトイン/アウト、ブラックイン/アウト、フラッシュ、振動、スクリーンフィルタ、ムーブ・ズームパス
+- [スクリーン](reference-screen) — ホワイトイン/アウト、ブラックイン/アウト、フラッシュ、振動、フィルタ
 - [エフェクト](reference-effect) — パーティクル、雨、トランジション、エフェクトレイヤー
 - [スタッフロール](reference-staffroll) — エンドロール
 - [カメラ](reference-camera) — カメラ位置、揺らし、ムーブ・ズーム・アングルパス
-- [ダイアログ](reference-dialog) — `<quicksave>` `<save>` `<load>` 等のシステムダイアログ XML タグ
+- [ダイアログ (XMLタグ)](reference-dialog) — `<quicksave>` `<save>` `<load>` 等のシステムダイアログ
 
 ## 選択肢・ボタン・待機
 
@@ -76,6 +78,37 @@ pix-studio の ADV スクリプトリファレンスです。シナリオ作成�
 
 - [旧コマンド (レガシー)](reference-legacy) — `com_old.cpp` の互換用シンボル一覧
 
-## 補足
+# XML 設定ファイル
 
-- [ボイス設定](setting.voice) — voice 関連の設定
+UI レイアウト・ボタン構成・多言語テキストは XML ファイルで定義します。
+
+- [XML 概要](xml-overview) — ルート設定 `pix.xml`、サブ XML 参照、共通規約
+
+## UI 設定
+
+- [メッセージウィンドウ](xml-messagewindow) — テキスト表示窓
+- [メニュー](xml-menu) — 画面上下メニュー
+- [バックログ](xml-backlog) — 履歴画面
+- [ダイアログ](xml-dialog) — システム確認ダイアログ
+- [システムコンフィグ](xml-config) — ImGui ベースのコンフィグ
+- [ノーマルコンフィグ](xml-normalconfig) — スプライトベースのコンフィグ
+- [ImGui スタイル](xml-imgui-style) — 共通スタイル
+- [セーブロード](xml-saveload) — セーブ/ロード画面の色
+
+## モード画面
+
+- [BGM モード](xml-bgmmode) — BGM プレイヤー
+- [エキストラ](xml-extra) — エキストラ画面
+- [ギャラリー](xml-gallery) — CG モード
+- [シーンリプレイ](xml-scene) — 回想モード
+- [メダル](xml-medal) — 実績画面
+
+## 個別 UI
+
+- [男気メーター](xml-otokogi) — 男気メーター UI
+- [DVS (バイブボタン)](xml-dvs) — バイブボタン UI
+- [データセレクタ](xml-gamedataselector) — スプライトベースのセーブ/ロード
+
+## キャラクター
+
+- [ボイス](setting.voice) — キャラクターボイス一覧 (voice.xml)
