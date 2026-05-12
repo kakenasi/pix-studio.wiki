@@ -25,7 +25,7 @@ adv.menu.off()
 
 ### menu.change.top(name) / menu.change.bottom(name)
 
-画面上下のメニューを切り替えます (AutomaticWindowSwitching 有効時)。
+画面上下のメニューを切り替えます (自動ウィンドウ切替が有効な場合)。
 
 | 引数 | 型 | 説明 |
 |---|---|---|

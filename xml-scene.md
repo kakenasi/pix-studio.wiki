@@ -2,7 +2,6 @@
 
 シーンリプレイ (回想モード) 画面のレイアウトを定義します。
 
-**実装**: `script/CSceneSystem2.cpp`
 **読み込み元**: 既定 `system\scene\scene.xml` (`pix.xml` の `<scene file="..."/>` 参照)
 **スクリプトから起動**: `scenereplay.open(label)`
 

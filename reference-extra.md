@@ -158,4 +158,4 @@ extra.open()
 
 ### extra.gallery.category / extra.gallery.add / extra.scene.category / extra.scene.add
 
-エキストラ画面内のギャラリー・シーン情報管理 (現状はプレースホルダ)。
+エキストラ画面内のギャラリー・シーン情報管理 (現バージョンでは未実装)。

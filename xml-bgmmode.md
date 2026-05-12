@@ -2,8 +2,7 @@
 
 BGM プレイヤー画面で使用する BGM 一覧のメタデータとサウンドファイル参照を定義します。
 
-**実装**: `config/CSystemBGMMode.cpp` / `CSystemConfig.cpp::readBGMSettings()`
-**読み込み元**: `pDefaultSettings->GetBGMInfoFile()` (`pix.xml` の `<bgm file="..."/>` 参照)
+**読み込み元**: `pix.xml` の `<bgm file="..."/>` で指定されたファイル
 
 ## ルート `<bgmmode>`
 

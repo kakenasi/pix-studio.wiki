@@ -2,7 +2,6 @@
 
 キャラクターボイスの一覧 (テスト再生ファイル・多言語名・説明) を定義します。コンフィグ画面のボイステストや、ボイスのチャネル別音量設定で参照されます。
 
-**実装**: `system/CDefaultSettings.cpp::loadVoiceSettings()`
 **読み込み元**: `pix\system\voice.xml` (`pix.xml` の `<voice file="..."/>` 参照)
 
 ## ルート `<voice>`

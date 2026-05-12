@@ -1,10 +1,9 @@
 # SpriteStudio アニメーション
 
-pix-studio は **SpriteStudio Ver.3 SDK** (株式会社ウェブテクノロジ) を統合しており、SpriteStudio 製のアニメーションを再生できます。エフェクト・キャラ動作・UI 演出等に使用されます。
+pix-studio は **SpriteStudio Ver.3** (株式会社ウェブテクノロジ) のアニメーションフォーマットに対応しています。エフェクト・キャラ動作・UI 演出等に使用できます。
 
-**実装**: `vs2017/src/graphic/SpriteStudio/`
-**SDK バージョン**: SpriteStudio 3 SDK Version 3.30 (2010年)
-**ホームページ**: http://www.webtech.co.jp/
+**対応バージョン**: SpriteStudio Ver.3 系で出力されたファイル
+**製造元**: 株式会社ウェブテクノロジ http://www.webtech.co.jp/
 
 ## ファイル形式
 
@@ -18,71 +17,35 @@ SpriteStudio がエクスポートする以下のファイルを読み込めま�
 | `.sssx` | XML (テキスト) | 静止画データ (人間可読版) |
 | `.ssf` | テキスト | プロジェクト内ファイルパス情報 |
 
-> SpriteStudio Ver.2 形式の `.ssa` も SDK によりそのまま読み込めます (フォーマットバージョンを判定するだけで対応可能)。
+> SpriteStudio Ver.2 形式の `.ssa` も、フォーマットバージョンを判定するだけでそのまま読み込めます。
 
-## ファイル形式仕様
+## 対応機能
 
-各形式の詳細仕様書がソースに同梱されています。
-
-| 仕様書ファイル | 内容 |
-|---|---|
-| `ssa_format.txt` | SSA アニメーションフォーマット仕様 |
-| `ssax_format.txt` | SSAX XML フォーマット仕様 |
-| `sss_format.txt` | SSS スプライトデータ仕様 |
-| `sssx_format.txt` | SSSX XML フォーマット仕様 |
-| `ssf_format.txt` | SSF ファイルパスデータ仕様 |
-| `ssfile_struct.h` | C/C++ ヘッダ (構造体定義) |
-
-配置: `vs2017/src/graphic/SpriteStudio/`
-
-## エンジン側 API (概要)
-
-| API | 用途 |
-|---|---|
-| `ssaLoadFile(filename, &errorFlag)` | SSA アニメをロード |
-| `sssLoadFile(filename, &errorFlag)` | SSS スプライトをロード |
-
-実装: `ssdataload.cpp` / `ssdatalib.cpp` / `ssdataanim.cpp`
-
-## 機能 (SDK 仕様)
-
-SpriteStudio Ver.3.30 SDK は以下を扱えます。
+SpriteStudio Ver.3 系では以下が利用できます。
 
 - **パーツ階層** — 親子関係のあるパーツ構造
-- **不透明度ブレンド** (Ver.3.15+)
-- **当たり判定パーツ** (Ver.3.15+)
-- **サウンドパーツ** (Ver.3.20+)
-- **カラーブレンド (乗算)** (Ver.3.21 修正)
+- **不透明度ブレンド**
+- **当たり判定パーツ**
+- **サウンドパーツ**
+- **カラーブレンド (乗算)**
 
 ## 制限事項
 
 | 項目 | 制限 |
 |---|---|
-| SDK バージョン | 3.30 (2010年) — 比較的古い |
-| 対応 SpriteStudio | Ver.3 系 (Ver.1/2 用は別 SDK 必要) |
-| OSS-SS 形式 (`.ssbp`) | 非対応 (公式 OSS ランタイムとは別) |
-| Win32 API 依存 | なし (ヘッダはプラットフォーム非依存) |
+| 対応形式 | SpriteStudio Ver.3 系 (Ver.1/2 用のファイルは Ver.3 互換でエクスポートし直してください) |
+| OSS-SS 形式 (`.ssbp`) | 非対応 |
 
 ## ライセンス
 
-SpriteStudio 3 SDK のドキュメント・ヘッダ・サンプルプログラムは **ライセンスフリー** で利用可能です。SpriteStudio で作成したファイルをゲームタイトル開発に利用する場合に自由に使用できます。
+SpriteStudio で作成したアニメーションをゲームに組み込んで使用するには、SpriteStudio 本体のライセンスが必要です。
 
-転載・再配布は禁止。
-
-詳細: 同梱の `readme.txt` を参照。
-
-## PSP 版
-
-PSP 用に最適化された `SpriteStudio_PSP/` ディレクトリも存在し、同じ形式 (SSA/SSAX/SSS/SSSX/SSF) を扱えます。
+詳細: https://www.webtech.co.jp/spritestudio/
 
 ## エディタ
 
-SpriteStudio エディタは現在 [OPTPiX SpriteStudio](https://www.webtech.co.jp/spritestudio/) として継続販売されており、最新版では `.ssbp` (OSS-SS) 形式へのエクスポートも可能です。ただし pix-studio が組み込んでいるのは **Ver.3 系の SSA/SSS 形式専用ランタイム** のため、エディタ側で **Ver.3 互換形式でエクスポート** する必要があります。
+SpriteStudio エディタは現在 [OPTPiX SpriteStudio](https://www.webtech.co.jp/spritestudio/) として継続販売されています。最新版では `.ssbp` (OSS-SS) 形式へのエクスポートも可能ですが、pix-studio は **Ver.3 系の SSA/SSS 形式** を扱うため、エディタ側で **Ver.3 互換形式でエクスポート** する必要があります。
 
-## 関連ドキュメント
+## PSP 版
 
-| 種別 | リソース |
-|---|---|
-| 公式仕様書 (日本語) | `ssa_format.txt` 〜 `ssfile_struct.h` (ソース同梱) |
-| エディタ | http://www.webtech.co.jp/spritestudio/ |
-| サポート | salesgrp@webtech.co.jp |
+PSP 用ビルドでも同じ形式 (SSA/SSAX/SSS/SSSX/SSF) を扱えます。

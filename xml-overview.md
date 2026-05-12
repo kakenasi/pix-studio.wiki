@@ -1,8 +1,8 @@
 # XML 設定ファイル — 概要
 
-pix-studio の各種 UI レイアウト・ボタン構成・多言語テキストは XML ファイルで定義されます。本ページではルート設定 `pix.xml` (および `pix.pixsettings`) の構造と、参照されるサブ XML ファイルの一覧を解説します。
+pix-studio の各種 UI レイアウト・ボタン構成・多言語テキストは XML ファイルで定義されます。本ページではルート設定 `pix.xml` の構造と、参照されるサブ XML ファイルの一覧を解説します。
 
-> **補足**: ゲームのプレイ状態 (フラグ、所持金、既読など) は cereal JSON でシリアライズされる別経路で保存されます。XML は **UI レイアウト・ボタン構成・テキスト多言語化** を担当します。
+> XML は **UI レイアウト・ボタン構成・テキスト多言語化** を担当します。ゲーム本編の進行状態 (フラグ、所持金、既読など) は別経路で保存され、XML 編集の対象外です。
 
 ## ルート設定 `<game>` (pix.xml)
 
@@ -101,7 +101,7 @@ pix-studio の各種 UI レイアウト・ボタン構成・多言語テキス�
 | ノーマルコンフィグ | [ノーマルコンフィグ XML](xml-normalconfig) | `config.xml` (カテゴリ別ルート) |
 | BGM モード | [BGM モード XML](xml-bgmmode) | `pix\bgm\...` |
 | エキストラ | [エキストラ XML](xml-extra) | `pix\extra\extra.xml` |
-| ImGui スタイル | [ImGui スタイル XML](xml-imgui-style) | `pix\dialog\style.xml` / `pix\systemConfig\style.xml` |
+| UI スタイル | [UI スタイル XML](xml-imgui-style) | `pix\dialog\style.xml` / `pix\systemConfig\style.xml` |
 | ギャラリー | [ギャラリー XML](xml-gallery) | `system\gallery\gallery.xml` |
 | シーンリプレイ | [シーンリプレイ XML](xml-scene) | `system\scene\scene.xml` |
 | メダル | [メダル XML](xml-medal) | (setting XML の `<medalmode>` セクション) |
@@ -114,15 +114,15 @@ pix-studio の各種 UI レイアウト・ボタン構成・多言語テキス�
 
 ### 色指定
 
-色は文字列で `#RRGGBB` 形式 (`#FFCC00` など) で指定します。`CStringScanner::GetStrColor` が解釈します。
+色は文字列で `#RRGGBB` 形式 (`#FFCC00` など) で指定します。
 
 ### 不透明度
 
-`alpha` 属性は **0〜100 のパーセント値** で指定します (内部で `/100.0f` に変換)。
+`alpha` 属性は **0〜100 のパーセント値** で指定します。
 
 ### ファイルパス
 
-サブ XML 内の `file` 属性は、ルート設定の対応するフォルダ (`Get***InfoFolder()`) からの相対パスで解決されます。例: `messagewindow` の `<font file="...">` の `file` は `pDefaultSettings->GetMessageWindowFolder()` 配下から探索されます。
+サブ XML 内の `file` 属性は、ルート設定の対応するフォルダからの相対パスで解決されます。例えば `messagewindow` の `<font file="...">` の `file` はメッセージウィンドウ用フォルダ配下から探索されます。
 
 Windows パス区切りは `\\` (バックスラッシュ 2 つ) で記述します。
 
@@ -141,4 +141,4 @@ Windows パス区切りは `\\` (バックスラッシュ 2 つ) で記述しま
 
 ### ルートタグ名の可変性
 
-多くのファイルでルートタグ名は呼び出し側からの `xml` 引数で可変です (例: `"messagewindow"`, `"advtopmenu"`, `"mainconfig"`, `"save"`)。同一スキーマで複数 XML / 複数ルートを共存させる設計になっています。
+多くのファイルでルートタグ名はカテゴリ名 (例: `"messagewindow"`, `"advtopmenu"`, `"mainconfig"`, `"save"`) で変わります。同一スキーマで複数 XML / 複数ルートを共存させる設計になっています。

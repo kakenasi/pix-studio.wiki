@@ -2,7 +2,6 @@
 
 CG 鑑賞モード (ギャラリー画面) のレイアウトを定義します。
 
-**実装**: `script/CGallerySystem2.cpp`
 **読み込み元**: 既定 `system\gallery\gallery.xml` (`pix.xml` の `<gallery file="..."/>` 参照)
 **スクリプトから起動**: `gallery.open()`
 

@@ -2,8 +2,6 @@
 
 pix-studio が再生可能な動画形式を解説します。
 
-**実装**: `vs2017/src/graphic/CSurface.cpp` / `script/CAdvScriptExec.cpp` (LAYER_MOVIE_PLAY 系)
-
 ## 対応形式
 
 | 拡張子 | 形式 | 推奨度 | 備考 |
@@ -11,24 +9,7 @@ pix-studio が再生可能な動画形式を解説します。
 | `.ogv` | Ogg Theora Video | ★★★ | ライセンスフリー / 音声含む |
 | `.mpg` | MPEG-1 / MPEG-2 | ★★ | レガシー対応 |
 
-> DxLib の `PlayMovieToGraph()` が再生をサポートしています。**OGV を推奨**。
-
-## 内部処理
-
-動画ファイルは `LoadGraph()` で読み込んだ後、自動的に動画として認識されます。
-
-```cpp
-if (_filename.find(".ogv") != string::npos || _filename.find(".mpg") != string::npos) {
-    if (loop) {
-        PlayMovieToGraph(nHandle[0], DX_PLAYTYPE_LOOP);
-    } else {
-        PlayMovieToGraph(nHandle[0]);
-    }
-    ChangeMovieVolumeToGraph((int)(255 * mainVolume), nHandle[0]);
-    totalMovieFrame = GetMovieTotalFrameToGraph(nHandle[0]);
-    bMovie = true;
-}
-```
+> **OGV を推奨**。音声トラックも同時再生されます。
 
 ## アルファチャネル付き動画
 
@@ -38,17 +19,9 @@ if (_filename.find(".ogv") != string::npos || _filename.find(".mpg") != string::
 - 左半分: RGB (描画される画像)
 - 右半分: アルファマスク (グレースケール)
 
-```cpp
-if (_filename.find("(a)") != string::npos) {
-    SetMovieRightImageAlphaFlag(true);
-}
-```
-
 これにより、透過部分を持つキャラ動画・エフェクト動画を扱えます。
 
 ## 動画再生命令
-
-### スクリプトから
 
 ```
 // 通常動画 (スキップ可)

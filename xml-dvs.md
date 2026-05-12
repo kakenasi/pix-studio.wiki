@@ -2,8 +2,7 @@
 
 バイブボタン UI の見た目とボタンを定義します。
 
-**実装**: `script/CAdvVibeButton.h`
-**読み込み元**: 共通 setting XML (`pApp->GetSettingFile()`) のルート `<dvs>` セクション
+**読み込み元**: 共通 setting XML のルート `<dvs>` セクション
 
 ## ルート `<dvs>`
 

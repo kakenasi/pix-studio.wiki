@@ -29,4 +29,4 @@ adddisablemission(2, 100, 400, "mission\\m03_disabled.png", "mission\\m03_disabl
 
 ## missionselectstart()
 
-ミッション選択開始のマーカー (現実装ではスタブ)。
+ミッション選択開始のマーカー (現バージョンでは未実装)。

@@ -1,8 +1,7 @@
-# ImGui スタイル XML
+# UI スタイル XML
 
-ImGui ベースの UI (ダイアログ、システムコンフィグ等) の色とサイズを定義します。
+ダイアログやシステムコンフィグなどの UI 画面の色とサイズを定義します。
 
-**実装**: `config/CImguiStyle.cpp::Initialize(xml)`
 **読み込み元**:
 - `pix\dialog\style.xml`
 - `pix\systemConfig\style.xml`

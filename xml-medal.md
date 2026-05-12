@@ -2,8 +2,7 @@
 
 メダル (実績) 一覧画面のレイアウトを定義します。
 
-**実装**: `script/CMedalSystem.cpp`
-**読み込み元**: 共通 setting XML (`pApp->GetSettingFile()`) のルート `<medalmode>` セクション
+**読み込み元**: 共通 setting XML のルート `<medalmode>` セクション
 
 ## ルート `<medalmode>`
 

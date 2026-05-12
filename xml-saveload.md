@@ -1,9 +1,8 @@
-# セーブロード XML (ImGui 色設定)
+# セーブロード XML (UI 色設定)
 
-`CSystemSaveLoad` クラスが使用する ImGui ベースのセーブ/ロード画面の色を定義します。基本構造は [ImGui スタイル XML](xml-imgui-style) と同じですが、本ページは `CSystemSaveLoad` が個別に参照する色一覧を整理したものです。
+セーブ/ロード画面の色を定義します。基本構造は [UI スタイル XML](xml-imgui-style) と同じですが、本ページはセーブロード画面が個別に参照する色一覧を整理したものです。
 
-**実装**: `system/CSystemSaveLoad.cpp::CSystemSaveLoad()`
-**読み込み元**: `pDefaultSettings->GetConfigFile()` (言語によって `\jp\` ↔ `\en\` が置換される)
+**読み込み元**: コンフィグ用 XML (言語によって `\jp\` ↔ `\en\` が置換される)
 
 ## ルート `<config>`
 
@@ -37,4 +36,4 @@
 - 閉じるボタン: `closeButton` / `closeButtonHovered` / `closeButtonActive`
 - ヘッダ: `header` / `headerHovered` / `headerActive`
 
-色を統一する場合は [ImGui スタイル XML](xml-imgui-style) と同一の値を流用できます。
+色を統一する場合は [UI スタイル XML](xml-imgui-style) と同一の値を流用できます。

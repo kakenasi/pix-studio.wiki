@@ -59,7 +59,7 @@ window.parts.release(0)
 
 ## window.change(name)
 
-メッセージウィンドウの設定を切り替えます (AutomaticWindowSwitching 有効時)。
+メッセージウィンドウの設定を切り替えます (自動ウィンドウ切替が有効な場合)。
 
 | 引数 | 型 | 説明 |
 |---|---|---|

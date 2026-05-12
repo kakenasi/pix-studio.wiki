@@ -3,7 +3,6 @@
 テキスト本文を表示するウィンドウのレイアウト・フォント・プロンプトアイコン・効果音を定義します。
 
 **読み込み元**: `pix\messagewindow\jp\messagewindow.xml` 等
-**実装**: `script/CAdvText.h::CAdvText(string xml)` (xml はルートタグ名)
 **スクリプトから切替**: `window.load(name)` で `name` をルートタグ名として読み込む
 
 ## 全体構成
@@ -42,7 +41,7 @@
 | `size` | int | フォントサイズ |
 | `weight` | int | フォントウェイト |
 | `fontno` | int | フォントハンドル番号 (>0 で有効) |
-| `file` | string | フォントファイル名 (`g_BaseFolder + file` で解決) |
+| `file` | string | フォントファイル名 (ベースフォルダからの相対パス) |
 | `name` | string (UTF-8) | フォント名 |
 | `color` | `#RRGGBB` | 文字色 |
 | `edgecolor` | `#RRGGBB` | 縁取り色 (任意) |

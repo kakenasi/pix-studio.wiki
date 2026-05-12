@@ -2,9 +2,6 @@
 
 pix-studio が読み込み可能な静止画像形式を解説します。
 
-**実装**: `vs2017/src/graphic/CSurface.cpp::Load()`
-**根幹 API**: DxLib `LoadGraph()`
-
 ## 対応形式
 
 | 拡張子 | 形式 | 推奨度 | 備考 |
@@ -16,7 +13,7 @@ pix-studio が読み込み可能な静止画像形式を解説します。
 | `.dds` | DirectDraw Surface | ★★ | GPU 圧縮 / VRAM 効率良 |
 | `.gif` | GIF (静止のみ) | ★ | 256色制限 |
 
-> DxLib の `LoadGraph()` がサポートする形式が読み込み可能です。pix-studio のシナリオは **PNG** を前提に作成されています。
+> pix-studio のシナリオは **PNG** を前提に作成されています。
 
 ## アルファチャネル
 
@@ -25,22 +22,15 @@ pix-studio が読み込み可能な静止画像形式を解説します。
 
 ### 乗算済みアルファ
 
-エンジンは **乗算済みアルファ** (Premultiplied Alpha) で画像を読み込みます。
-
-```cpp
-SetUsePremulAlphaConvertLoad(TRUE);
-nHandle[0] = LoadGraph(fullpath.c_str());
-```
-
-通常のストレート α 画像も自動変換されます。
+エンジンは画像を **乗算済みアルファ** (Premultiplied Alpha) として扱います。通常のストレート α 画像も自動変換されます。
 
 ### カラーキー
 
-`(R=0, G=255, B=0)` (純緑) が透過色として登録されますが、`SetUseTransColor(FALSE)` で無効化されており、α チャネルを優先します。
+`(R=0, G=255, B=0)` (純緑) が透過色として登録されますが、現在は α チャネルが優先されるため通常意識する必要はありません。
 
 ### ファイル名に `(a)` を含む場合
 
-`(a)` を含むファイル名は **動画の右側半分をアルファチャネルとして扱う** モードに切り替わります (`SetMovieRightImageAlphaFlag(true)`)。動画 + アルファ用途で使用します。
+`(a)` を含むファイル名は **動画の右側半分をアルファチャネルとして扱う** モードに切り替わります。動画 + アルファ用途で使用します ([動画](formats-movie) を参照)。
 
 ## 画像読み込みのスクリプト命令
 
@@ -63,23 +53,17 @@ nHandle[0] = LoadGraph(fullpath.c_str());
 
 ## プラットフォーム別の備考
 
-### Windows 版 (DxLib)
+### Windows 版
 
 上記の全形式が利用可能。デフォルトで PNG を推奨。
 
 ### PSP 版
 
-`.png` を `.gim` (PSP 専用画像形式) に置換して読み込まれます。
-
-```cpp
-CFile::strReplace(_filename, ".png", ".gim");
-```
-
-PSP 用ビルドでは PNG 画像を事前に GIM へ変換しておく必要があります。
+`.png` を `.gim` (PSP 専用画像形式) に置換して読み込まれます。PSP 用ビルドでは PNG 画像を事前に GIM へ変換しておく必要があります。
 
 ### Android 版
 
-DxLib Android 版が PNG / JPG を主にサポートします。
+主に PNG / JPG をサポートします。
 
 ## ファイル配置の慣例
 

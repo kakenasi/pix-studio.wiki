@@ -215,4 +215,4 @@ screenfilterremove()
 screenzoompass(0, 60, 150, 150)
 ```
 
-`screenloopmovepass` / `screenloopzoompass` も登録されていますが、現行ソースで対応 case が見当たらず実質ノーオペです。
+`screenloopmovepass` / `screenloopzoompass` も登録されていますが、現行版では動作しません。

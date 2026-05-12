@@ -25,4 +25,4 @@ network.news.close()
 
 ## smartphone.window.notification.window()
 
-スマートフォン通知ウィンドウを表示します(現状の実装はプレースホルダ)。
+スマートフォン通知ウィンドウを表示します(現バージョンでは未実装)。

@@ -2,11 +2,9 @@
 
 `pix\systemConfig\config.xml` を中心にしたシステムコンフィグ画面の設定です。
 
-**実装**: `config/CSystemConfig.cpp`
-
 ## 画面例
 
-ImGui ベースの SYSTEM CONFIG (推奨。タッチ・ゲームパッド対応):
+SYSTEM CONFIG (推奨。タッチ・ゲームパッド対応):
 
 | メインビュー | サウンド設定 | ボイス設定 |
 |---|---|---|
@@ -22,7 +20,7 @@ ImGui ベースの SYSTEM CONFIG (推奨。タッチ・ゲームパッド対応)
 |---|---|
 | `pix\systemConfig\config.xml` | 効果音・サムネサイズ等 |
 | `pix\systemConfig\language.xml` | 多言語テキスト辞書 |
-| `pix\systemConfig\style.xml` | ImGui スタイル ([ImGui スタイル XML](xml-imgui-style)) |
+| `pix\systemConfig\style.xml` | UI スタイル ([UI スタイル XML](xml-imgui-style)) |
 
 ## config.xml
 

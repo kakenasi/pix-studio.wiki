@@ -76,7 +76,7 @@
 - [ダイアログ](xml-dialog)
 - [システムコンフィグ](xml-config)
 - [ノーマルコンフィグ](xml-normalconfig)
-- [ImGui スタイル](xml-imgui-style)
+- [UI スタイル](xml-imgui-style)
 - [セーブロード](xml-saveload)
 
 **モード画面**

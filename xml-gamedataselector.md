@@ -2,8 +2,7 @@
 
 スプライトベースのセーブ/ロード画面のレイアウトを定義します。ルートタグ名は呼び出し時のカテゴリ (`"save"` `"load"` 等) で可変です。
 
-**実装**: `script/CGameDataSelector.cpp::CGameDataSelector(xml)`
-**読み込み元**: `pApp->GetSettingFile()` (`xml` 引数がルートタグ名)
+**読み込み元**: 共通 setting XML
 
 ## ルート要素 (例: `<save>` / `<load>`)
 

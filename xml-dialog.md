@@ -10,12 +10,10 @@
 |---|---|
 | `pix\dialog\config.xml` | 共通効果音・多言語ボタンテキスト |
 | `pix\dialog\language.xml` | 多言語テキスト辞書 |
-| `pix\dialog\style.xml` | ImGui スタイル ([ImGui スタイル XML](xml-imgui-style)) |
+| `pix\dialog\style.xml` | UI スタイル ([UI スタイル XML](xml-imgui-style)) |
 | `pix\dialog\<lang>\dialog.xml` | グラフィックダイアログのレイアウト |
 
 ## `config.xml` — 共通設定
-
-**実装**: `config/CDialogManager.cpp`
 
 ### ルート `<config>`
 
@@ -85,8 +83,6 @@
 各 `<text id="...">` で多言語テキストを ID 索引で登録します。
 
 ## グラフィックダイアログ XML (ダイアログレイアウト)
-
-**実装**: `config/CDialogManager.cpp::SetupGraphicDialog(category)`
 
 各種ダイアログのベース画像と Yes/No/Close ボタンの位置・画像を定義します。
 

@@ -1,8 +1,7 @@
 # ノーマルコンフィグ XML
 
-スプライトボタン式のコンフィグ画面 (旧式 ImGui 非依存版) のレイアウトを定義します。`CNormalConfig` と `CSetting2` で同じ構造が使用されます。
+スプライトボタン式のコンフィグ画面のレイアウトを定義します。
 
-**実装**: `config/CNormalConfig.cpp` / `script/CSetting2.cpp`
 **ルートタグ名**: カテゴリ名 (例: `<mainconfig>`, `<save>`, `<load>` 等) で可変
 
 ## 画面例

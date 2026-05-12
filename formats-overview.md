@@ -1,6 +1,6 @@
 # 素材フォーマット — 概要
 
-pix-studio が読み込み可能な素材ファイルの一覧です。Windows 版は **DxLib** ベース、PSP/Android 版は専用の代替パスを持ちます。
+pix-studio が読み込み可能な素材ファイルの一覧です。
 
 | 種別 | 主形式 | 解説 |
 |---|---|---|
@@ -23,24 +23,7 @@ pix-studio が読み込み可能な素材ファイルの一覧です。Windows �
 | キャラアニメ | Spine | スケルトン+メッシュ、3D 連携可 |
 | エフェクト | SpriteStudio | 軽量、汎用 |
 
-## エンジン構造
-
-### 画像読み込み
-
-すべての画像は最終的に `CSurface` クラスが管理し、`LoadGraph()` (DxLib API) を呼び出します。
-- 主要パス: `vs2017/src/graphic/CSurface.cpp`
-- PNG 既定。乗算済みアルファ (`SetUsePremulAlphaConvertLoad(TRUE)`) で読み込まれます。
-- 透過カラーは `(R=0, G=255, B=0)` がデフォルト (`SetTransColor(0, 255, 0)`)。
-
-### 音声読み込み
-
-- 主要パス: `vs2017/src/sound/CSound.cpp`
-- 拡張子で圧縮タイプを自動判定:
-  - `.ogg`, `.opus` → `DX_SOUNDDATATYPE_MEMPRESS` (メモリ展開、圧縮維持)
-  - その他 → `DX_SOUNDDATATYPE_MEMNOPRESS` (メモリ展開、非圧縮)
-- 3D サウンドにも対応 (`Set3DPositionSoundMem`)。
-
-### スクリプト内の使用例
+## スクリプト内の使用例
 
 ```
 // 画像

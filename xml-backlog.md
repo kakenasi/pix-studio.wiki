@@ -2,8 +2,6 @@
 
 既読テキストの履歴表示画面 (バックログ) のレイアウトと装飾を定義します。
 
-**実装**: `script/CBacklogWindow.cpp::LoadXml()`
-
 ## ルート要素 `<backlogwindow>`
 
 | 属性 | 型 | 説明 |

@@ -2,7 +2,6 @@
 
 エキストラメニュー画面 (ギャラリー、シーンリプレイ、サウンドルーム等の入口) を定義します。
 
-**実装**: `config/CSystemExtra.cpp`
 **読み込み元**: `pix\extra\extra.xml` (`pix.xml` の `<extra file="..."/>` 参照)
 **スクリプトから起動**: `extra.open()`
 

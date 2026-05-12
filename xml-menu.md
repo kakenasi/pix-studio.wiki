@@ -2,7 +2,6 @@
 
 画面上下の ADV メニュー (セーブ・ロード・コンフィグ・スキップ等のボタン群) を定義します。
 
-**実装**: `script/CAdvMenu.h::CAdvMenu(string xml)`
 **ルートタグ名**: `<advtopmenu>` または `<advbottommenu>`
 **スクリプトから切替**: `menu.change.top(name)` / `menu.change.bottom(name)`
 

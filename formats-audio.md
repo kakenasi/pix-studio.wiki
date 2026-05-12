@@ -2,9 +2,6 @@
 
 pix-studio が再生可能な音声ファイル形式を解説します。
 
-**実装**: `vs2017/src/sound/CSound.cpp::Load()`
-**根幹 API**: DxLib `LoadSoundMem()`
-
 ## 対応形式
 
 | 拡張子 | 形式 | 推奨度 | 用途 | 備考 |
@@ -12,45 +9,24 @@ pix-studio が再生可能な音声ファイル形式を解説します。
 | `.ogg` | OGG Vorbis | ★★★ | BGM / Voice / SE | 圧縮 / ライセンスフリー |
 | `.opus` | OPUS | ★★ | BGM / Voice / SE | 最新コーデック / 圧縮 |
 | `.wav` | WAV (PCM) | ★★ | 短い SE / 重複再生 | 非圧縮 / 即時再生 |
-| `.mp3` | MP3 | ★ | (DxLib 依存) | 互換のため |
+| `.mp3` | MP3 | ★ | 互換用 | |
 
-> DxLib の `LoadSoundMem()` がサポートする形式が利用可能です。**OGG Vorbis を推奨**。
+> **OGG Vorbis を推奨**。
 
-## 圧縮タイプの自動判定
+## 圧縮形式と非圧縮形式の使い分け
 
-ファイル拡張子により読み込み方式が変わります。
+ファイル拡張子により内部での扱いが変わります。
 
-```cpp
-if (filename.rfind(".ogg") != string::npos) {
-    SetCreateSoundDataType(DX_SOUNDDATATYPE_MEMPRESS);  // 圧縮維持
-}
-else if (filename.rfind(".opus") != string::npos) {
-    SetCreateSoundDataType(DX_SOUNDDATATYPE_MEMPRESS);  // 圧縮維持
-}
-else {
-    SetCreateSoundDataType(DX_SOUNDDATATYPE_MEMNOPRESS); // 非圧縮展開
-}
-```
-
-| 設定 | 動作 | 用途 |
+| 形式 | 内部での扱い | 用途 |
 |---|---|---|
-| `DX_SOUNDDATATYPE_MEMPRESS` | メモリに圧縮形式のまま展開 | BGM など長時間音源 |
-| `DX_SOUNDDATATYPE_MEMNOPRESS` | メモリに非圧縮展開 | 短い SE (高速再生) |
+| `.ogg` / `.opus` | メモリに圧縮形式のまま展開 | BGM など長時間音源 |
+| `.wav` / その他 | メモリに非圧縮展開 | 短い SE (高速再生) |
 
 長い音源 (BGM、Voice) は OGG / OPUS を使ってメモリ使用量を抑えます。短く頻繁に再生する SE は WAV にすると展開オーバヘッドが無くなります。
 
 ## 3D サウンド
 
-`Set3DPositionSoundMem()` で 3D 位置音響に対応します。スクリプトの `voice.position(file, x, y, z)` 経由で位置指定可能。
-
-```cpp
-SetCreate3DSoundFlag(TRUE);
-nHandle = LoadSoundMem(filename.c_str());
-Set3DPositionSoundMem(position, nHandle);
-Set3DPresetReverbParamSoundMem(DX_REVERB_PRESET_ROOM, nHandle);
-```
-
-リバーブも `DX_REVERB_PRESET_ROOM` などプリセット対応。
+3D 位置音響に対応します。スクリプトの `voice.position(file, x, y, z)` 経由で位置指定可能。リバーブも設定可能です。
 
 ## 音声カテゴリ別のスクリプト命令
 

@@ -2,8 +2,7 @@
 
 男気メーター UI の見た目とボタンを定義します。
 
-**実装**: `script/CAdvOtokogiMeter.h`
-**読み込み元**: 共通 setting XML (`pApp->GetSettingFile()`) のルート `<otokogi>` セクション
+**読み込み元**: 共通 setting XML のルート `<otokogi>` セクション
 
 ## ルート `<otokogi>`
 
