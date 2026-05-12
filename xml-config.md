@@ -4,6 +4,18 @@
 
 **実装**: `config/CSystemConfig.cpp`
 
+## 画面例
+
+ImGui ベースの SYSTEM CONFIG (推奨。タッチ・ゲームパッド対応):
+
+| メインビュー | サウンド設定 | ボイス設定 |
+|---|---|---|
+| ![SystemConfig 1](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/2018-08-27.png) | ![SystemConfig 2](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/2018-08-27-1.png) | ![SystemConfig 3](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/2018-08-27-2.png) |
+
+| 追加ビュー1 | 追加ビュー2 | 旧コンフィグサンプル |
+|---|---|---|
+| ![SystemConfig 4](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/2018-08-27-3.png) | ![SystemConfig 5](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/2018-08-27-4.png) | ![旧コンフィグ](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/2017-07-06-1.png) |
+
 3 つの XML から構成されます:
 
 | ファイル | 用途 |

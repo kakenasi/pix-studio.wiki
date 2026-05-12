@@ -34,6 +34,16 @@ mousecursor_reset()
 - `_COLOR` — クリック位置の色情報
 - `_SELECT` — アイコンセレクト値
 
+### クリッカブルマップの仕組み
+
+表示用画像 (フルカラー) と判定用マスク画像 (グレースケール) のペアで構成されます。
+
+| 表示画像 | 判定用マスク画像 |
+|---|---|
+| ![表示画像](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/★EV_MIK_050_レイヤー分け結合_縮小.png) | ![マスク画像](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/EV_MIK_050_mask.png) |
+
+クリック位置の色をマスク画像から取得し、`_COLOR` 変数に格納します。シナリオではこの値で分岐します。
+
 | 引数 | 型 | 説明 |
 |---|---|---|
 | file | 文字列(省略可) | クリックマップ画像 |

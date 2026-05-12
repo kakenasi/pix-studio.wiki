@@ -6,6 +6,12 @@
 **実装**: `script/CAdvText.h::CAdvText(string xml)` (xml はルートタグ名)
 **スクリプトから切替**: `window.load(name)` で `name` をルートタグ名として読み込む
 
+## 全体構成
+
+![メッセージウィンドウ全体構成](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/messagewindow_sample.png)
+
+メッセージウィンドウは、本文フォント (`<font>`)、続行プロンプト (`<prompt>`)、フェイス窓 (`<facewindow>`)、ベース画像 (`file` 属性)、効果音 (`<button><sound>`) で構成されます。
+
 ## ルート要素 `<messagewindow>`
 
 (ルートタグ名は読み込み時の引数で可変)
@@ -62,7 +68,25 @@
 | `over` | string | マウスオーバー SE |
 | `cancel` | string | キャンセル SE |
 
-## サンプル
+## デザインサンプル
+
+メッセージウィンドウのベース画像 (`file` 属性) のデザイン例:
+
+![ウィンドウデザイン例1](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/82a3a6da76ec317fbd77304ac16b74c9.png)
+![ウィンドウデザイン例2](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/e321562a0d5a3a7bc256b37a82f4f2e4.png)
+![ウィンドウデザイン例3](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/bcf6b517a6d907ae73aca9355995399e.png)
+![ウィンドウデザイン例4](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/587f64c84f3dd9d97442bba5cd09f2c7.png)
+
+長文用に自動拡張されるウィンドウ素材の例:
+
+![長いウィンドウの素材例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/08/window.png)
+
+続行プロンプトアイコンの例:
+
+![プロンプト素材1](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/22ca6dc7471de8cf2636e0035d130d07.png)
+![プロンプト素材2](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/308c2010a51336e6eb362de9589c43a7.png)
+
+## XML サンプル
 
 ```xml
 <messagewindow x="40" y="440" width="1200" height="280" file="window\base.png">

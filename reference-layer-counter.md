@@ -21,6 +21,12 @@
 layer.counter.font.load(0, 0, "counter\\num.png", 10)
 ```
 
+**フォント画像の例**
+
+0〜9 の数字を等幅で並べた画像を `count` 個に分割して使用します。
+
+![カウンター用フォント素材の例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/num1.png)
+
 ### layer.counter.font.interval(layer, slot, count, interval)
 
 文字間隔を設定します。

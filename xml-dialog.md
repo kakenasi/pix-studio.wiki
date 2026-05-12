@@ -90,6 +90,34 @@
 
 各種ダイアログのベース画像と Yes/No/Close ボタンの位置・画像を定義します。
 
+### 比較例 (画像ダイアログ vs システム自動生成)
+
+![ダイアログサンプル比較](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/sample.png)
+
+### ダイアログ背景の素材例
+
+| 用途 | 素材 |
+|---|---|
+| セーブ確認 | ![セーブ](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/dialog_save.png) |
+| ロード確認 | ![ロード](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/dialog_load.png) |
+| タイトル復帰 | ![タイトル](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/dialog_title.png) |
+| セーブ上書き | ![上書き](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/dialog_saveupdate.png) |
+| セーブ削除 | ![削除](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/dialog_savedelete.png) |
+| ゲーム終了 | ![終了](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/dialog_quit.png) |
+
+### Yes / No ボタン素材例
+
+| ボタン | 通常 | マウスオーバー |
+|---|---|---|
+| Yes | ![Yes 通常](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/button_yes.png) | ![Yes Over](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/button_yes_over.png) |
+| No | ![No 通常](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/button_no.png) | ![No Over](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/button_no_over.png) |
+
+### 確認チェックボックス素材例
+
+| 通常 | ホバー | チェック済み |
+|---|---|---|
+| ![チェック通常](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/kakunin.png) | ![チェックホバー](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/kakunin_over.png) | ![チェック済み](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/05/kakunin_check.png) |
+
 ### ルート `<dialog>`
 
 各カテゴリごとに同形の構造を持ちます:

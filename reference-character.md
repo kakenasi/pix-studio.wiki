@@ -2,6 +2,22 @@
 
 `chara` 系命令は立ち絵管理用の高レベル API です。フォルダ名・キャラ名・サイズ・衣装名でファイルパスを構成し、表示・自動配置・消去を行います。
 
+## 立ち絵の表示例
+
+![立ち絵の出力例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/画面サンプル.png)
+
+## 表情差分の例
+
+| 普 | 泣 | 喜 | 驚 |
+|---|---|---|---|
+| ![普](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/水着_普.png) | ![泣](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/水着_泣.png) | ![喜](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/水着_喜.png) | ![驚](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/06/水着_驚き.png) |
+
+## フォルダ構成
+
+`chara_folder` / `chara_name` / `chara_size` / `chara_clothes` でパスを組み合わせてファイルを解決します。
+
+![フォルダ構成図](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2019/07/image-32.png)
+
 ## chara(layer, file, x, y, sx, sy, angle) / chara_auto
 
 立ち絵レイヤーに画像を読み込みます。`file` を空文字にすると消去 (フェードアウト) します。

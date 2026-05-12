@@ -17,6 +17,12 @@
 |---|---|---|
 | `size` | `+1`〜`+2` / `-1`〜`-2` | 拡大・縮小の段階 |
 
+**拡大の表示例**
+![文字サイズ拡大の例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/12/img_5c07dcef23646-e1544019217287.png)
+
+**縮小の表示例**
+![文字サイズ縮小の例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/12/img_5c07dd76270f5-e1544019348867.png)
+
 ### `<font color="#XXXXXX">` — 文字色変更
 
 ```
@@ -26,6 +32,9 @@
 | 属性 | 値 | 説明 |
 |---|---|---|
 | `color` | 16進カラー | `#RRGGBB` 形式 |
+
+**表示例**
+![文字色変更の例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/12/img_5c07ddb58cedc-e1544019419366.png)
 
 ### `<wait time="N"/>` — 表示一時停止
 
@@ -52,6 +61,9 @@
 |---|---|---|
 | `text` | 文字列 | ふりがな |
 
+**表示例**
+![ルビ振りの例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/12/img_5c07de2b0edb3-e1544019523861.png)
+
 ### `<gaiji no="N"/>` — 外字表示
 
 外字テーブルから 1 文字を表示します。
@@ -64,11 +76,17 @@
 |---|---|---|
 | `no` | 数値 | 外字番号 |
 
+**表示例**
+![外字表示の例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/12/img_5c07ec818aa07-e1544023221319.png)
+
 ### `<br>` — 改行
 
 ```
 1 行目<br>2 行目
 ```
+
+**表示例**
+![改行の例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/12/img_5c08060f8d5cb-e1544029743496.png)
 
 ## サウンド関係
 

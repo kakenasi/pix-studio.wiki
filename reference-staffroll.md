@@ -34,6 +34,9 @@ staffroll.close()
 staffroll.category.text("Scenario")
 ```
 
+**表示例 (カテゴリテキスト + スペーサー)**
+![staffroll.category.text の表示例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b3e2de11070d-e1530801665704.png)
+
 ### staffroll.category.image(file)
 
 カテゴリ画像を追加します。中央寄せで表示されます。
@@ -45,6 +48,9 @@ staffroll.category.text("Scenario")
 ```
 staffroll.category.image("staffroll\\cat_scenario.png")
 ```
+
+**表示例 (画像ベースのスタッフロール)**
+![staffroll.category.image の表示例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b3e349f78eec-e1530803394363.png)
 
 ## 名前
 
@@ -61,6 +67,9 @@ staffroll.category.image("staffroll\\cat_scenario.png")
 staffroll.name.text("Scenario", "山田 太郎")
 staffroll.name.text("名前のみの表示")
 ```
+
+**表示例**
+![staffroll.name.text の表示例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b3e299334a6a-e1530800581834.png)
 
 ### staffroll.name.text.center(name)
 
@@ -106,6 +115,9 @@ staffroll.name.image.center("staffroll\\name_center.png")
 | speed | 数値 | 移動速度 (0で1) |
 | scale | 数値 | 拡大率 (0で1、それ以外/100) |
 | alpha | 数値 | 不透明度 (0で1、それ以外/100) |
+
+**表示例 (イベント画像をスタッフロール内に挿入)**
+![staffroll.image の表示例](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b3e4e3207faa-e1530809937785.png)
 
 ## スペーサー
 

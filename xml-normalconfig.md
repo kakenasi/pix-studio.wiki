@@ -5,6 +5,12 @@
 **実装**: `config/CNormalConfig.cpp` / `script/CSetting2.cpp`
 **ルートタグ名**: カテゴリ名 (例: `<mainconfig>`, `<save>`, `<load>` 等) で可変
 
+## 画面例
+
+| メイン | サウンド | ボイス |
+|---|---|---|
+| ![ノーマルコンフィグ メイン](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b55bacb1baa3.png) | ![サウンド](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b55c4484ea0a.png) | ![ボイス](https://wirehead.jp/pixdev/wp-content/uploads/sites/5/2018/07/img_5b55c45af27e5.png) |
+
 ## ルート要素 (例: `<mainconfig>`)
 
 ```xml
